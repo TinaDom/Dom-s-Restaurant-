@@ -11,7 +11,7 @@ module.exports = {
   mode: 'development',
   devServer: {
     static: './dist',
-    open: true, // automatically opens the browser
+    open: true,
   },
   plugins: [
     new HtmlWebpackPlugin({
@@ -21,10 +21,23 @@ module.exports = {
   module: {
     rules: [
       {
+        test: /\.js$/, // handles JSX syntax
+        exclude: /node_modules/,
+        use: {
+          loader: 'babel-loader',
+          options: {
+            presets: ['@babel/preset-env', '@babel/preset-react'],
+          },
+        },
+      },
+      {
         test: /\.css$/i,
         use: ['style-loader', 'css-loader'],
+      },
+      {
+        test: /\.(png|jpe?g|gif)$/i,
+        type: 'asset/resource',
       },
     ],
   },
 };
-

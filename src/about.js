@@ -1,11 +1,18 @@
 export default function loadAbout() {
-  const content = document.getElementById('content');
-  content.innerHTML = ''; // Clear previous content
+  const content = document.querySelector('#content');
+  content.innerHTML = '';
 
-  const aboutSection = document.createElement('div');
-  aboutSection.innerHTML = `
-    <h2>About Us</h2>
-    <p>Dom's Restaurant offers a fine dining experience with exquisite continental dishes and exceptional service.</p>
-  `;
-  content.appendChild(aboutSection);
+  const section = document.createElement('section');
+  section.classList.add('about', 'fade-in');
+
+  const heading = document.createElement('h2');
+  heading.textContent = 'About Us';
+
+  const paragraph = document.createElement('p');
+  paragraph.textContent =
+    'At our restaurant, we blend modern flavors with classic tradition. Every dish is prepared with passion, using locally sourced ingredients and a touch of fine dining elegance.';
+
+  section.appendChild(heading);
+  section.appendChild(paragraph);
+  content.appendChild(section);
 }

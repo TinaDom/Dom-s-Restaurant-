@@ -1,0 +1,236 @@
+:root {
+    --bg-dark: #0f0f0f;
+    --panel-dark: #121212;
+    --muted: #bdb6bd;
+    --gold: #c9a45a;
+    --accent-wine: #6f1d2a;
+    --wood: #5a3a28;
+    --white: #ffffff;
+    --transition: 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--muted);
+    line-height: 1.6;
+
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+header {
+    background-color: var(--panel-dark);
+    color: var(--white);
+    padding: 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+}
+
+.tabs {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+
+.tabs button {
+    background-color: var(--gold);
+    color: var(--bg-dark);
+    padding: 0.5rem 1.2rem;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: background-color var(--transition);
+}
+
+.tabs button:hover {
+    background-color: var(--accent-wine);
+    color: var(--white);
+}
+
+.hero {
+    min-height: 70vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 1.25rem;
+}
+
+.hero-overlay {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(10,10,10,0.55), rgba(10,10,10,0.6));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content {
+  color: var(--white);
+}
+
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.hero-content p {
+  color: var(--muted);
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.hero-ctas .btn {
+  margin: 0 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.hero-ctas .btn-outline {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.hero-ctas .btn:hover {
+  background-color: var(--accent-wine);
+  color: var(--white);
+}
+
+.hero-ctas .btn-outline:hover {
+  background-color: var(--gold);
+  color: var(--bg-dark);
+}
+
+
+#content {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+}
+
+
+footer {
+  background-color: var(--panel-dark);
+  text-align: center;
+  padding: 1.5rem 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+
+@media (max-width: 768px) {
+  .tabs {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+.menu {
+    text-align: center;
+    color: var(--white);
+
+}
+
+.menu h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.menu-item {
+    background-color: var(--panel-dark);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: transform var(--transition), box-shadow var(--transition);
+
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.menu-item h3 {
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+}
+
+.menu-item span {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--accent-wine);
+    font-weight: bold;
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+.tabs {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.tabs button.active {
+  background-color: var(--accent-wine);
+  color: var(--white);
+  font-weight: bold;
+}
+

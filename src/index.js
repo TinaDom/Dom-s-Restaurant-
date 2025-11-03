@@ -1,41 +1,74 @@
+// Import page modules
 import loadHome from './home';
 import loadMenu from './menu';
 import loadAbout from './about';
 import loadContact from './contact';
 import './style.css';
 
+// Function to clear active button highlight
+function setActive(button) {
+  const buttons = document.querySelectorAll('.tabs button');
+  buttons.forEach((btn) => btn.classList.remove('active'));
+  button.classList.add('active');
+}
+
+// Function to create navigation tabs
 function createTabs() {
   const tabs = document.createElement('div');
   tabs.classList.add('tabs');
 
+  // Home Button
   const homeBtn = document.createElement('button');
   homeBtn.textContent = 'Home';
-  homeBtn.addEventListener('click', loadHome);
+  homeBtn.addEventListener('click', () => {
+    loadHome();
+    setActive(homeBtn);
+  });
 
+  // Menu Button
   const menuBtn = document.createElement('button');
   menuBtn.textContent = 'Menu';
-  menuBtn.addEventListener('click', loadMenu);
+  menuBtn.addEventListener('click', () => {
+    loadMenu();
+    setActive(menuBtn);
+  });
 
+  // About Button
   const aboutBtn = document.createElement('button');
   aboutBtn.textContent = 'About';
-  aboutBtn.addEventListener('click', loadAbout);
+  aboutBtn.addEventListener('click', () => {
+    loadAbout();
+    setActive(aboutBtn);
+  });
 
+  // Contact Button
   const contactBtn = document.createElement('button');
   contactBtn.textContent = 'Contact';
-  contactBtn.addEventListener('click', loadContact);
+  contactBtn.addEventListener('click', () => {
+    loadContact();
+    setActive(contactBtn);
+  });
 
+  // Append buttons to navigation
   tabs.appendChild(homeBtn);
   tabs.appendChild(menuBtn);
   tabs.appendChild(aboutBtn);
   tabs.appendChild(contactBtn);
 
-  document.body.insertBefore(tabs, document.getElementById('content'));
+  // Insert tabs into the header
+  const header = document.querySelector('header');
+  header.appendChild(tabs);
 }
 
+// Function to initialize the website
 function initializeWebsite() {
   createTabs();
-  loadHome(); // Load Home by default
+  loadHome(); // Load the home page by default
+
+  // Set "Home" button as active on load
+  const firstButton = document.querySelector('.tabs button');
+  firstButton.classList.add('active');
 }
 
+// Initialize when page loads
 initializeWebsite();
-
