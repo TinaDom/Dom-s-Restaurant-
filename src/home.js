@@ -1,4 +1,6 @@
 import HeroImage from './Interior-hero-landscape (1).jpg';
+import loadMenu from './menu';
+import loadContact from './contact';
 
 export default function loadHome() {
   const content = document.querySelector('#content');
@@ -27,10 +29,18 @@ export default function loadHome() {
   const btn1 = document.createElement('button');
   btn1.classList.add('btn');
   btn1.textContent = 'View Menu';
+  btn1.addEventListener('click', () => {
+    loadMenu();
+    setActiveTab('Menu');
+  });
 
   const btn2 = document.createElement('button');
   btn2.classList.add('btn', 'btn-outline');
   btn2.textContent = 'Book a Table';
+  btn2.addEventListener('click', () => {
+    loadContact();
+    setActiveTab('Contact');
+  });
 
   ctas.appendChild(btn1);
   ctas.appendChild(btn2);
@@ -43,3 +53,12 @@ export default function loadHome() {
   hero.appendChild(overlay);
   content.appendChild(hero);
 }
+
+
+function setActiveTab(tabName) {
+  const buttons = document.querySelectorAll('.tabs button');
+  buttons.forEach((btn) => {
+    btn.classList.toggle('active', btn.textContent === tabName);
+  });
+}
+

@@ -5,6 +5,21 @@ import loadAbout from './about';
 import loadContact from './contact';
 import './style.css';
 
+// Smooth transition function (fade out → load new → fade in)
+function transitionContent(callback) {
+  const content = document.querySelector('#content');
+  content.classList.remove('fade-in');
+  content.classList.add('fade-out');
+
+  // Wait for fade-out to finish before switching
+  setTimeout(() => {
+    callback();
+    content.classList.remove('fade-out');
+    void content.offsetWidth; // force reflow
+    content.classList.add('fade-in');
+  }, 400); // 400ms matches fade-out duration
+}
+
 // Function to clear active button highlight
 function setActive(button) {
   const buttons = document.querySelectorAll('.tabs button');
