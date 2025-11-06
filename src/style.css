@@ -20,13 +20,11 @@ body {
     background-color: var(--bg-dark);
     color: var(--muted);
     line-height: 1.6;
-
 }
 
 a {
     text-decoration: none;
     color: inherit;
-
 }
 
 button {
@@ -43,7 +41,6 @@ header {
     display: flex;
     flex-direction: column;
     align-items: center;
-    
 }
 
 .tabs {
@@ -52,13 +49,11 @@ header {
     margin-top: 1rem;
 }
 
-
 .tabs button {
     background-color: var(--gold);
     color: var(--bg-dark);
     padding: 0.5rem 1.2rem;
     font-size: 1rem;
-    border: none;
     cursor: pointer;
     transition: background-color var(--transition);
 }
@@ -66,6 +61,12 @@ header {
 .tabs button:hover {
     background-color: var(--accent-wine);
     color: var(--white);
+}
+
+.tabs button.active {
+    background-color: var(--accent-wine);
+    color: var(--white);
+    font-weight: bold;
 }
 
 .hero {
@@ -84,95 +85,71 @@ header {
     width: 100%;
     height: 100%;
     background: linear-gradient(180deg, rgba(10,10,10,0.55), rgba(10,10,10,0.6));
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .hero-content {
-  color: var(--white);
+    color: var(--white);
 }
 
 .hero-content h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 3rem;
-  color: var(--gold);
-  margin-bottom: 0.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
 }
 
 .hero-content p {
-  color: var(--muted);
-  font-size: 1.2rem;
-  margin-bottom: 1rem;
+    color: var(--muted);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
 }
 
 .hero-ctas .btn {
-  margin: 0 0.5rem;
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  cursor: pointer;
-  border: none;
-  transition: background-color var(--transition), color var(--transition);
+    margin: 0 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    transition: background-color var(--transition), color var(--transition);
 }
 
 .hero-ctas .btn-outline {
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: var(--gold);
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
 }
 
 .hero-ctas .btn:hover {
-  background-color: var(--accent-wine);
-  color: var(--white);
+    background-color: var(--accent-wine);
+    color: var(--white);
 }
 
 .hero-ctas .btn-outline:hover {
-  background-color: var(--gold);
-  color: var(--bg-dark);
+    background-color: var(--gold);
+    color: var(--bg-dark);
 }
-
 
 #content {
-  max-width: 1100px;
-  margin: 2rem auto;
-  padding: 0 1.25rem;
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
 }
-
 
 footer {
-  background-color: var(--panel-dark);
-  text-align: center;
-  padding: 1.5rem 1rem;
-  color: var(--muted);
-  font-size: 0.9rem;
+    background-color: var(--panel-dark);
+    text-align: center;
+    padding: 1.5rem 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
 }
 
-
-@media (max-width: 768px) {
-  .tabs {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .hero-content h1 {
-    font-size: 2rem;
-  }
-
-  .hero-content p {
-    font-size: 1rem;
-  }
-
-  .hero-ctas {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-}
-
+/* Menu Styles */
 .menu {
     text-align: center;
     color: var(--white);
-
 }
 
 .menu h2 {
@@ -193,7 +170,6 @@ footer {
     border-radius: 10px;
     padding: 1.5rem;
     transition: transform var(--transition), box-shadow var(--transition);
-
 }
 
 .menu-item:hover {
@@ -206,6 +182,12 @@ footer {
     margin-bottom: 0.5rem;
 }
 
+.menu-item p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
 .menu-item span {
     display: block;
     margin-top: 0.5rem;
@@ -213,58 +195,59 @@ footer {
     font-weight: bold;
 }
 
+/* Fade transitions */
 .fade-in {
     animation: fadeIn 0.6s ease forwards;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px);}
-    to { opacity: 1; transform: translateY(0);}
-}
-
-.tabs {
-  display: flex;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.tabs button.active {
-  background-color: var(--accent-wine);
-  color: var(--white);
-  font-weight: bold;
-}
-
-.fade-in {
-  animation: fadeIn 0.6s ease forwards;
-}
-
 .fade-out {
-  animation: fadeOut 0.4s ease forwards;
+    animation: fadeOut 0.4s ease forwards;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeOut {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-10px); }
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-10px); }
 }
 
+/* Menu images */
 .menu-item img {
-  width: 100%;
-  border-radius: 10px;
-  margin-bottom: 1rem;
-  object-fit: cover;
-  height: 180px;
-}
-
-.menu-item img {
-  opacity: 0;
-  transition: opacity var(--transition);
+    width: 100%;
+    height: 180px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    opacity: 0;
+    transition: opacity var(--transition);
 }
 
 .menu-item img.loaded {
-  opacity: 1;
+    opacity: 1;
 }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tabs {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .hero-ctas {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
